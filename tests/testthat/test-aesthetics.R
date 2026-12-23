@@ -138,3 +138,37 @@ test_that("None node aesthetics work", {
         c("gg", "ggplot")
     )
 })
+
+test_that("metadata columns matching built-in aesthetics work", {
+    nba_reserved <- nba_clusts
+    nba_reserved$size <- seq_len(nrow(nba_reserved))
+    nba_reserved$cluster <- "A"
+    nba_reserved$sc3_stability <- 0.5
+
+    expect_is(clustree(nba_reserved, prefix = "K"), c("gg", "ggplot"))
+    expect_is(
+        clustree(nba_reserved, prefix = "K", node_label = "cluster"),
+        c("gg", "ggplot")
+    )
+    expect_is(
+        clustree(nba_reserved, prefix = "K", node_colour = "sc3_stability"),
+        c("gg", "ggplot")
+    )
+    expect_is(
+        clustree(nba_reserved, prefix = "K",
+                 node_colour = "size", node_colour_aggr = "mean"),
+        c("gg", "ggplot")
+    )
+    expect_error(
+        clustree(nba_reserved, prefix = "K",
+                 node_colour = "size", node_colour_aggr = "FAKEFUN"),
+        "'function' was not found"
+    )
+
+    clust_mat <- as.matrix(nba_clusts[, paste0("K", 1:5)])
+    meta_prefix <- data.frame(K = seq_len(nrow(clust_mat)))
+    expect_is(
+        clustree(clust_mat, prefix = "K", metadata = meta_prefix),
+        c("gg", "ggplot")
+    )
+})

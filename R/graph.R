@@ -189,7 +189,7 @@ get_tree_edges <- function(clusterings, prefix) {
 aggr_metadata <- function(node_data, col_name, col_aggr, metadata,
                           is_cluster) {
 
-    if (col_name %in% colnames(metadata)) {
+    if (col_name %in% colnames(metadata) && !is.null(col_aggr)) {
         clust_meta <- metadata[[col_name]][is_cluster]
         col_aggr_fun <- match.fun(col_aggr)
         aggr_col_name <- paste0(col_aggr, "_", col_name)
@@ -219,7 +219,7 @@ store_node_aes <- function(graph, node_aes_list, metadata) {
         node_aes_value <- node_aes
         node_aes_aggr <- node_aes_list[[node_aes_name]]$aggr
 
-        if (node_aes %in% colnames(metadata)) {
+        if (node_aes %in% colnames(metadata) && !is.null(node_aes_aggr)) {
             node_aes_value <- paste0(node_aes_aggr, "_", node_aes)
         }
 

@@ -35,15 +35,13 @@ assert_node_aes <- function(node_aes_name, prefix, metadata, node_aes,
         }
     }
 
-    if (!(node_aes %in% allowed)) {
+    if (!(node_aes %in% allowed) || !is.null(node_aes_aggr)) {
         checkmate::assert_character(node_aes_aggr, len = 1, any.missing = FALSE,
                                     .var.name = paste0(node_aes_name, "_aggr"))
-        if (!is.null(node_aes_aggr)) {
-            node_aes_aggr_fun <- match.fun(node_aes_aggr)
-            checkmate::assert_function(node_aes_aggr_fun,
-                                       .var.name = paste0(node_aes_name,
-                                                          "_aggr"))
-        }
+        node_aes_aggr_fun <- match.fun(node_aes_aggr)
+        checkmate::assert_function(node_aes_aggr_fun,
+                                   .var.name = paste0(node_aes_name,
+                                                      "_aggr"))
     }
 }
 

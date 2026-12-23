@@ -62,3 +62,20 @@ test_that("None node aesthetics work", {
         c("gg", "ggplot")
     )
 })
+
+test_that("metadata columns matching built-in aesthetics work in overlay", {
+    nba_reserved <- nba_clusts
+    nba_reserved$size <- seq_len(nrow(nba_reserved))
+
+    expect_is(
+        clustree_overlay(nba_reserved, prefix = "K", x_value = "PC1",
+                         y_value = "PC2"),
+        c("gg", "ggplot")
+    )
+    expect_is(
+        clustree_overlay(nba_reserved, prefix = "K", x_value = "PC1",
+                         y_value = "PC2", node_colour = "size",
+                         node_colour_aggr = "mean"),
+        c("gg", "ggplot")
+    )
+})
